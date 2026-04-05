@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBOPERS PRO STORE</title>
+
+<style>
+/* EFEK KELAP-KELIP */
+@keyframes blink{
+  0%, 100%{
+    opacity:1;
+    text-shadow:0 0 10px currentColor, 0 0 20px currentColor;
+  }
+  50%{
+    opacity:0.3;
+    text-shadow:none;
+  }
+}
+
+/* AKTIFKAN KE SEMUA TEXT OPENING */
+#opening span{
+  animation: slideIn 0.5s forwards, blink 1s infinite;
+}
+body{
+#opening h1{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+}
+/* OPENING ANIMATION */
+#opening{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  animation:fadeOut 3s forwards;
+}
+
+#opening h1{
+  text-align:center;
+  font-size:28px;
+  line-height:1.6;
+}
+
+/* WARNA */
+.blue{
+  color:#00f0ff;
+  text-shadow:0 0 10px #00f0ff, 0 0 20px #00f0ff;
+}
+
+.red{
+  color:#ff1a1a;
+  text-shadow:0 0 10px red, 0 0 20px red;
+}
+
+.yellow{
+  color:#ffd700;
+  text-shadow:0 0 10px #ffd700, 0 0 20px #ffd700;
+}
+
+/* FADE OUT */
+@keyframes fadeOut{
+  0%{opacity:1;}
+  80%{opacity:1;}
+  100%{opacity:0; visibility:hidden;}
+}
+
+  margin:0;
+  font-family:'Segoe UI';
+  color:white;
+  background:#030b10;
+  background-image:
+    linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+
+/* HEADER */
+.header{
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(0,255,255,0.2);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-box{
+  border:2px solid cyan;
+  padding:10px;
+  border-radius:10px;
+  box-shadow:0 0 10px cyan;
+}
+
+.logo-text{
+  color:cyan;
+  font-weight:bold;
+  font-size:20px;
+}
+
+.sub-logo{
+  font-size:12px;
+  color:#aaa;
+}
+
+.online{
+  font-size:12px;
+  color:#aaa;
+}
+
+.online span{
+  color:lime;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:40px 20px;
+}
+
+.badge{
+  border:1px solid cyan;
+  padding:6px 15px;
+  border-radius:20px;
+  display:inline-block;
+  color:cyan;
+  margin-bottom:15px;
+}
+
+.hero h1{
+  font-size:34px;
+  line-height:1.2;
+}
+
+.hero .cyan{
+  color:cyan;
+  text-shadow:0 0 15px cyan;
+}
+
+.sub{
+  color:#aaa;
+  margin-top:10px;
+}
+
+.features{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+  margin-top:20px;
+  color:cyan;
+}
+
+/* SECTION */
+.section{
+  padding:20px;
+}
+
+.section-title{
+  color:cyan;
+  margin-top:20px;
+  margin-bottom:15px;
+}
+
+/* CARD GRID */
+.card-grid{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* CARD */
+.card{
+  background:#0b1a22;
+  border-radius:20px;
+  padding:20px;
+  width:200px;
+  text-align:center;
+  border:1px solid cyan;
+  box-shadow:0 0 15px cyan;
+  cursor:pointer;
+}
+
+.icon-box{
+  width:80px;
+  height:80px;
+  margin:auto;
+  border-radius:15px;
+  background:#111;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:35px;
+  box-shadow:0 0 10px orange;
+}
+
+.card h2{
+  margin-top:15px;
+}
+
+.card p{
+  color:#aaa;
+  font-size:13px;
+}
+
+.card span{
+  color:cyan;
+  display:block;
+  margin-top:8px;
+  font-size:13px;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.modal-box{
+  width:90%;
+  max-width:400px;
+  background:#07141c;
+  border-radius:20px;
+  padding:20px;
+  border:1px solid cyan;
+  box-shadow:0 0 30px cyan;
+}
+
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+  color:cyan;
+}
+
+.modal input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid cyan;
+  background:#0b1a22;
+  color:white;
+}
+
+.nominal{
+  border:1px solid cyan;
+  padding:10px;
+  margin:5px 0;
+  border-radius:10px;
+  display:flex;
+  justify-content:space-between;
+  cursor:pointer;
+}
+
+.nominal.active{
+  background:cyan;
+  color:black;
+}
+
+.order-btn{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  background:cyan;
+  border:none;
+  border-radius:15px;
+  font-weight:bold;
+}
+
+/* SCROLL NOMINAL */
+#nominalList{
+  max-height:250px;
+  overflow-y:auto;
+  margin-top:10px;
+  padding-right:5px;
+}
+
+#nominalList::-webkit-scrollbar{
+  width:5px;
+}
+
+#nominalList::-webkit-scrollbar-thumb{
+  background:cyan;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+  <h1>
+    <span class="blue">WELCOME</span><br>
+<span class="blue">WELCOME</span>
+<span class="blue">IN</span>
+<span class="red">MBOPS</span>
+<span class="blue">STORE</span>
+<span class="yellow">(ARYA)</span>
+  </h1>
+</div>
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-box">⚡</div>
+    <div>
+      <div class="logo-text">MBOPERS PRO STORE</div>
+      <div class="sub-logo">DIGITAL GAMING TOPUP</div>
+    </div>
+  </div>
+
+  <div class="online">
+    <span>●</span> ONLINE<br>24/7
+  </div>
+</div>
+
+<div class="hero">
+  <div class="badge">⚡ TRUSTED TOPUP STORE</div>
+
+  <h1>
+    TOP UP <span class="cyan">GAME</span><br>
+    <span class="cyan">FAVORIT</span>
+  </h1>
+
+  <div class="sub">
+    Top up cepat, aman & terpercaya. Order via WhatsApp, proses instan!
+  </div>
+
+  <div class="features">
+    <div>⚡ Proses Cepat</div>
+    <div>🔒 Aman & Terpercaya</div>
+    <div>💬 CS 24/7</div>
+    <div>💎 Harga Terbaik</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">▶ TOP UP GAME</div>
+
+  <div class="card-grid">
+
+    <div class="card" onclick="openModal('Free Fire')">
+      <div class="icon-box">🔥</div>
+      <h2>Free Fire</h2>
+      <p>Top up Diamond Free Fire instan & aman</p>
+      <span>Banyak pilihan</span>
+    </div>
+
+    <div class="card" onclick="openModal('Mobile Legends')">
+      <div class="icon-box">⚔️</div>
+      <h2>Mobile Legends</h2>
+      <p>Top up Diamond ML instan & aman</p>
+      <span>Banyak pilihan</span>
+    </div>
+
+    <div class="card" onclick="openModal('PUBG Mobile')">
+      <div class="icon-box">🎯</div>
+      <h2>PUBG Mobile</h2>
+      <p>Top up UC PUBG instan & aman</p>
+      <span>Banyak pilihan</span>
+    </div>
+
+      <div class="card" onclick="openModal('Top Up Dana')">
+  <div class="icon-box">💰</div>
+  <h2>Top Up Dana</h2>
+  <p>Isi saldo Dana otomatis</p>
+  <span>Min 5K - Max 10JT</span>
+</div>
+
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <h3 id="gameTitle">Game</h3>
+      <button onclick="closeModal()">✕</button>
+    </div>
+
+    <label>GAME ID</label>
+    <input type="text" id="gameId">
+
+    <div id="serverBox" style="display:none;">
+      <label>SERVER</label>
+      <input type="text" id="serverId">
+    </div>
+
+    <label>NO WHATSAPP</label>
+    <input type="text" id="wa">
+
+    <label>PILIH NOMINAL</label>
+
+    <div id="nominalList"></div>
+
+    <button class="order-btn" onclick="kirimWA()">ORDER</button>
+
+  </div>
+</div>
+
+<script>
+let selectedGame = "";
+let selectedNominal = "";
+let selectedHarga = "";
+
+let ffList = [
+  {produk:"Member Bulanan", harga:"85000"},
+  {produk:"Member Mingguan", harga:"35000"},
+  {produk:"Level Up Pass 15", harga:"9000"},
+  {produk:"Level Up Pass 20", harga:"9000"},
+  {produk:"Level Up Pass 25", harga:"9000"},
+  {produk:"Level Up Pass 30", harga:"14500"},
+
+  {produk:"5 Diamond", harga:"1000"},
+  {produk:"10 Diamond", harga:"2000"},
+  {produk:"12 Diamond", harga:"2000"},
+  {produk:"20 Diamond", harga:"4000"},
+  {produk:"25 Diamond", harga:"4500"},
+  {produk:"30 Diamond", harga:"5500"},
+  {produk:"55 Diamond", harga:"7750"},
+  {produk:"60 Diamond", harga:"8300"},
+  {produk:"70 Diamond", harga:"9500"},
+  {produk:"80 Diamond", harga:"11000"},
+  {produk:"90 Diamond", harga:"13000"},
+  {produk:"100 Diamond", harga:"13500"},
+  {produk:"120 Diamond", harga:"16500"},
+  {produk:"130 Diamond", harga:"17800"},
+  {produk:"140 Diamond", harga:"18900"},
+  {produk:"150 Diamond", harga:"20646"},
+  {produk:"160 Diamond", harga:"22000"},
+  {produk:"190 Diamond", harga:"26000"},
+  {produk:"200 Diamond", harga:"27051"},
+  {produk:"210 Diamond", harga:"27355"},
+  {produk:"250 Diamond", harga:"34705"},
+  {produk:"280 Diamond", harga:"37120"},
+  {produk:"300 Diamond", harga:"40611"},
+  {produk:"355 Diamond", harga:"45500"},
+  {produk:"375 Diamond", harga:"50200"},
+  {produk:"405 Diamond", harga:"53500"},
+  {produk:"425 Diamond", harga:"56440"},
+  {produk:"475 Diamond", harga:"63160"},
+  {produk:"495 Diamond", harga:"65166"},
+  {produk:"500 Diamond", harga:"67200"},
+  {produk:"545 Diamond", harga:"72400"},
+  {produk:"635 Diamond", harga:"84160"},
+  {produk:"720 Diamond", harga:"94214"},
+  {produk:"770 Diamond", harga:"101121"},
+  {produk:"790 Diamond", harga:"103590"},
+  {produk:"860 Diamond", harga:"112526"},
+  {produk:"930 Diamond", harga:"123228"},
+  {produk:"1000 Diamond", harga:"132111"},
+  {produk:"1075 Diamond", harga:"139403"},
+  {produk:"1200 Diamond", harga:"160165"},
+  {produk:"1300 Diamond", harga:"172758"},
+  {produk:"1450 Diamond", harga:"188506"},
+  {produk:"1580 Diamond", harga:"207512"},
+  {produk:"1800 Diamond", harga:"236625"},
+  {produk:"2000 Diamond", harga:"262130"},
+  {produk:"2180 Diamond", harga:"282746"},
+  {produk:"2355 Diamond", harga:"306886"},
+  {produk:"2720 Diamond", harga:"357561"},
+  {produk:"3640 Diamond", harga:"469226"},
+  {produk:"4000 Diamond", harga:"516779"},
+  {produk:"4340 Diamond", harga:"569034"},
+  {produk:"4850 Diamond", harga:"631971"},
+  {produk:"5600 Diamond", harga:"730660"},
+  {produk:"6550 Diamond", harga:"850754"},
+  {produk:"6900 Diamond", harga:"895750"},
+  {produk:"7290 Diamond", harga:"935951"},
+  {produk:"7650 Diamond", harga:"989500"},
+  {produk:"8010 Diamond", harga:"1120497"},
+  {produk:"9800 Diamond", harga:"1309148"},
+  {produk:"36500 Diamond", harga:"4450026"}
+];
+
+let mlList = [
+  {produk:"5 Diamond", harga:"1500"},
+  {produk:"10 Diamond", harga:"3000"},
+  {produk:"12 Diamond", harga:"3700"},
+  {produk:"14 Diamond", harga:"4500"},
+  {produk:"19 Diamond", harga:"5000"},
+  {produk:"28 Diamond", harga:"8000"},
+  {produk:"36 Diamond", harga:"10000"},
+  {produk:"44 Diamond", harga:"11000"},
+  {produk:"46 Diamond", harga:"12700"},
+  {produk:"59 Diamond", harga:"15677"},
+  {produk:"74 Diamond", harga:"19277"},
+  {produk:"88 Diamond", harga:"21500"},
+  {produk:"110 Diamond", harga:"29000"},
+  {produk:"129 Diamond", harga:"33900"},
+  {produk:"148 Diamond", harga:"38289"},
+  {produk:"170 Diamond", harga:"44100"},
+  {produk:"240 Diamond", harga:"60550"},
+  {produk:"284 Diamond", harga:"73300"},
+  {produk:"296 Diamond", harga:"75870"},
+  {produk:"305 Diamond", harga:"79038"},
+  {produk:"370 Diamond", harga:"92839"},
+  {produk:"384 Diamond", harga:"98839"},
+  {produk:"408 Diamond", harga:"103000"},
+  {produk:"518 Diamond", harga:"133000"},
+  {produk:"568 Diamond", harga:"142800"},
+  {produk:"716 Diamond", harga:"181000"},
+  {produk:"790 Diamond", harga:"200000"},
+  {produk:"875 Diamond", harga:"219027"},
+  {produk:"966 Diamond", harga:"239453"},
+  {produk:"1048 Diamond", harga:"260368"},
+  {produk:"1067 Diamond", harga:"270698"},
+  {produk:"1358 Diamond", harga:"340382"},
+  {produk:"1506 Diamond", harga:"377775"},
+  {produk:"2010 Diamond", harga:"473948"},
+  {produk:"2380 Diamond", harga:"568852"},
+  {produk:"2578 Diamond", harga:"689375"},
+  {produk:"2855 Diamond", harga:"687458"},
+  {produk:"3146 Diamond", harga:"764128"},
+  {produk:"3423 Diamond", harga:"827094"},
+  {produk:"3738 Diamond", harga:"909466"},
+  {produk:"4020 Diamond", harga:"948870"},
+  {produk:"4830 Diamond", harga:"1142639"},
+  {produk:"4958 Diamond", harga:"1126001"},
+  {produk:"4856 Diamond", harga:"1127959"},
+  {produk:"5052 Diamond", harga:"1126034"},
+  {produk:"5398 Diamond", harga:"1285097"},
+  {produk:"6030 Diamond", harga:"1451965"},
+  {produk:"5966 Diamond", harga:"1444699"},
+  {produk:"6840 Diamond", harga:"1614304"},
+  {produk:"7210 Diamond", harga:"1716879"},
+  {produk:"7685 Diamond", harga:"1835373"},
+  {produk:"8040 Diamond", harga:"1897690"},
+  {produk:"8850 Diamond", harga:"2097595"},
+  {produk:"9660 Diamond", harga:"2285228"},
+  {produk:"10050 Diamond", harga:"2399638"},
+  {produk:"14490 Diamond", harga:"3482678"},
+  {produk:"16080 Diamond", harga:"3795380"},
+  {produk:"20100 Diamond", harga:"4845474"}
+];
+
+let pubgList = [
+  {produk:"PUBG MOBILE 60 UC", harga:"15092"},
+  {produk:"PUBG MOBILE 120 UC", harga:"30244"},
+  {produk:"PUBG MOBILE 180 UC", harga:"44968"},
+  {produk:"PUBG MOBILE 240 UC", harga:"60367"},
+  {produk:"PUBG MOBILE 325 UC", harga:"75456"},
+  {produk:"PUBG MOBILE 385 UC", harga:"90547"},
+  {produk:"PUBG MOBILE 445 UC", harga:"105638"},
+  {produk:"PUBG MOBILE 505 UC", harga:"120730"},
+  {produk:"PUBG MOBILE 565 UC", harga:"135822"},
+  {produk:"Pubg Royale Pass", harga:"146412"},
+  {produk:"PUBG MOBILE 660 UC", harga:"150910"},
+  {produk:"PUBG MOBILE 720 UC", harga:"166002"},
+  {produk:"PUBG MOBILE 780 UC", harga:"181094"},
+  {produk:"PUBG MOBILE 840 UC", harga:"196185"},
+  {produk:"PUBG MOBILE 900 UC", harga:"211277"},
+  {produk:"PUBG MOBILE 985 UC", harga:"226366"},
+  {produk:"PUBG MOBILE 1105 UC", harga:"256549"},
+  {produk:"PUBG MOBILE 1165 UC", harga:"271640"},
+  {produk:"PUBG MOBILE 1320 UC", harga:"301820"},
+  {produk:"PUBG MOBILE 1500 UC", harga:"347095"},
+  {produk:"Pubg Elite Pass Plus", harga:"373874"},
+  {produk:"PUBG MOBILE 1800 UC", harga:"377277"},
+  {produk:"PUBG MOBILE 1920 UC", harga:"407460"},
+  {produk:"PUBG MOBILE 1980 UC", harga:"422550"},
+  {produk:"PUBG MOBILE 2125 UC", harga:"492732"},
+  {produk:"PUBG MOBILE 2460 UC", harga:"598187"},
+  {produk:"PUBG MOBILE 2785 UC", harga:"693642"},
+  {produk:"PUBG MOBILE 3120 UC", harga:"699097"},
+  {produk:"PUBG MOBILE 3850 UC", harga:"794551"},
+  {produk:"PUBG MOBILE 4175 UC", harga:"890007"},
+  {produk:"PUBG MOBILE 4510 UC", harga:"995461"},
+  {produk:"PUBG MOBILE 4835 UC", harga:"990917"},
+  {produk:"PUBG MOBILE 5170 UC", harga:"1096372"},
+  {produk:"PUBG MOBILE 5650 UC", harga:"1191828"},
+  {produk:"PUBG MOBILE 5975 UC", harga:"1297284"},
+  {produk:"PUBG MOBILE 6310 UC", harga:"1292738"},
+  {produk:"PUBG MOBILE 6635 UC", harga:"1398194"},
+  {produk:"PUBG MOBILE 6970 UC", harga:"1493648"},
+  {produk:"PUBG MOBILE 8100 UC", harga:"1493750"},
+  {produk:"PUBG Mobile Global 325 UC", harga:"78376"},
+  {produk:"PUBG Mobile Global 660 UC", harga:"164724"},
+  {produk:"PUBG Mobile Global Elite Pass", harga:"195823"},
+  {produk:"PUBG Mobile Global 1080 UC", harga:"281640"},
+  {produk:"PUBG Mobile Global Elite Pass Plus", harga:"478928"},
+  {produk:"PUBG Mobile Global 3850 UC", harga:"796435"},
+  {produk:"PUBG Mobile Global 8100 UC", harga:"1579103"}
+];
+
+function openModal(game){
+  selectedGame = game;
+  document.getElementById("gameTitle").innerText = game;
+  document.getElementById("modal").style.display = "flex";
+
+  let list = document.getElementById("nominalList");
+  list.innerHTML = "";
+
+  if(game === "Free Fire"){
+    ffList.forEach(item=>{
+      let div = document.createElement("div");
+      div.className = "nominal";
+      div.innerHTML = `${item.produk} <span>Rp ${Number(item.harga).toLocaleString("id-ID")}</span>`;
+      
+      div.onclick = function(){
+        document.querySelectorAll(".nominal").forEach(n=>n.classList.remove("active"));
+        this.classList.add("active");
+        selectedNominal = item.produk;
+        selectedHarga = item.harga;
+      }
+
+      list.appendChild(div);
+    });
+
+  } else if(game==="Mobile Legends"){
+mlList.forEach(item=>{
+  let div = document.createElement("div");
+  div.className = "nominal";
+  div.innerHTML = `${item.produk} <span>Rp ${Number(item.harga).toLocaleString("id-ID")}</span>`;
+
+  div.onclick = function(){
+    document.querySelectorAll(".nominal").forEach(n=>n.classList.remove("active"));
+    this.classList.add("active");
+    selectedNominal = item.produk;
+    selectedHarga = item.harga;
+  }
+
+  list.appendChild(div);
+});
+  } else if(game === "PUBG Mobile"){
+  pubgList.forEach(item=>{
+    let div = document.createElement("div");
+    div.className = "nominal";
+    div.innerHTML = `${item.produk} <span>Rp ${Number(item.harga).toLocaleString("id-ID")}</span>`;
+    
+    div.onclick = function(){
+      document.querySelectorAll(".nominal").forEach(n=>n.classList.remove("active"));
+      this.classList.add("active");
+      selectedNominal = item.produk;
+      selectedHarga = item.harga;
+    }
+
+    list.appendChild(div);
+  });
+}
+
+else if(game === "Top Up Dana"){
+  let div = document.createElement("div");
+  div.innerHTML = `
+    <input type="number" id="danaInput" placeholder="Masukkan nominal (5000 - 10000000)">
+  `;
+  list.appendChild(div);
+
+  selectedNominal = "Top Up Dana";
+}
+  
+  // Ubah label sesuai game
+if(game === "Top Up Dana"){
+  document.querySelector("label[for='gameId']")?.remove();
+
+  document.querySelectorAll("label")[0].innerText = "NOMOR DANA";
+  document.getElementById("gameId").placeholder = "Masukkan nomor dana";
+
+  document.querySelectorAll("label")[1].innerText = "NAMA DANA";
+  
+  document.getElementById("serverBox").style.display = "block";
+  document.getElementById("serverId").placeholder = "Masukkan nama dana";
+
+  document.querySelectorAll("label")[2].innerText = "NOMOR WHATSAPP";
+} else {
+  document.querySelectorAll("label")[0].innerText = "GAME ID";
+  document.getElementById("gameId").placeholder = "Masukkan ID";
+
+  document.querySelectorAll("label")[1].innerText = "SERVER";
+
+  document.getElementById("serverBox").style.display = game === "Mobile Legends" ? "block" : "none";
+}
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display = "none";
+}
+
+function selectNominal(el){
+  document.querySelectorAll(".nominal").forEach(n => n.classList.remove("active"));
+  el.classList.add("active");
+  selectedNominal = el.innerText;
+}
+
+function kirimWA(){
+  let id = document.getElementById("gameId").value;
+  let wa = document.getElementById("wa").value;
+  let server = document.getElementById("serverId")?.value || "";
+
+  if(!id || !wa || !selectedNominal){
+    alert("Lengkapi data dulu!");
+    return;
+  }
+
+  let tanggal = new Date().toLocaleDateString("id-ID");
+  let waktu = new Date().toLocaleTimeString("id-ID");
+
+if(selectedGame === "Top Up Dana"){
+  let dana = Number(document.getElementById("danaInput")?.value);
+
+if(!dana || dana < 5000 || dana > 10000000){
+  alert("Nominal harus 5.000 - 10.000.000");
+  return;
+}
+
+selectedHarga = dana;
+selectedNominal = "Top Up Dana";
+}
+  
+  let pesan = `🔥 MBOPERS PRO STORE 🔥
+━━━━━━━━━━━━━━━
+
+🛒 ORDER TOP UP MASUK
+
+📅 *Tanggal* : ${tanggal}
+⏰ Waktu : ${waktu}
+🎮 *Produk/Game* : ${selectedGame}
+🆔 *User ID* : ${id}
+${selectedGame==="Mobile Legends" ? "🌐 Server : "+server : ""}
+${selectedGame === "Top Up Dana"
+? `💰 *Nominal* : Rp ${Number(selectedHarga).toLocaleString("id-ID")}`
+: `💎 *Produk* : ${selectedNominal}
+💰 *Harga* : Rp ${Number(selectedHarga).toLocaleString("id-ID")}`
+}
+📱 *No WA* : ${wa}
+
+━━━━━━━━━━━━━━━
+
+⏳ *Status *: Menunggu diproses
+⚡ Estimasi cepat & instan
+🙏 Terima kasih sudah order di MBOPERS 💙`;
+
+  window.open(`https://wa.me/6283895898128?text=${encodeURIComponent(pesan)}`);
+}
+</script>
+<script>
+setTimeout(()=>{
+  document.getElementById("opening").style.display = "none";
+},3000);
+</script>
+</body>
+</html>
